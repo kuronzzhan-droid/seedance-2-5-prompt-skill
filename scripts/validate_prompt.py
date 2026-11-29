@@ -40,8 +40,12 @@ NEGATIVE_PHRASE_RE = re.compile(
     r"|无(?!缝|论|数|限|人机|线|比)"
 )
 AUDIO_REFERENCE_RE = re.compile(r"@音频\s*(\d+)")
-DIALOGUE_RE = re.compile(r"「[^」]+」")
-VOICE_BINDING_RE = re.compile(r"声音参考|音色|@音频\s*\d+")
+DIALOGUE_RE = re.compile(r"「[^」]+」|\{[^{}\n]+\}")
+VOICE_BINDING_RE = re.compile(r"声音参考|音色|声线|嗓音|[男女]声|[男女][低中高]音|@音频\s*\d+")
+# 实测后保留的唯一一句否定：音乐排除句（正面写法压不住配乐）。
+MUSIC_EXCLUSION_RE = re.compile(r"(?:全片|全程|全段)?不要背景音乐[^。\n]*。?")
+SHOT_HEADER_RE = re.compile(r"镜头\s*\d+\s*[（(]\s*$")
+LINE_START_RE = re.compile(r"(?:^|\n)[ \t]*(?:[-*•]\s*)?\[?\s*$")
 RISKY_WORDS = {
     "逆光": "“逆光”会在角色头顶生成光晕，改写光源在画外哪一侧。",
     "大声": "“大声”会把音高抬离声音参考，语气写平常的。",
@@ -70,7 +74,7 @@ class TimeRange:
     offset: int
 
 
-def _time_ranges(text: str) -> list[TimeRange]:
+def _all_ranges(text: str) -> list[TimeRange]:
     ranges: list[TimeRange] = []
     for match in SECOND_RANGE_RE.finditer(text):
         ranges.append(TimeRange(float(match.group("start")), float(match.group("end")), match.start()))
@@ -79,6 +83,28 @@ def _time_ranges(text: str) -> list[TimeRange]:
         end = int(match.group("end_min")) * 60 + float(match.group("end_sec"))
         ranges.append(TimeRange(start, end, match.start()))
     return sorted(ranges, key=lambda item: item.offset)
+
+
+def _time_ranges(text: str) -> list[TimeRange]:
+    """Return only the ranges that head a timeline entry.
+
+    正文里顺口提到的时间（“0–13秒是夜里”）和环境声清单里的时间段不算时间轴：
+    - 有“镜头N（a–b秒）”时，只认这些镜头标题里的时间段；
+    - 否则只认写在行首的时间段，并且时间回到 0 就视为另一份清单（比如环境声），到此为止。
+    """
+    ranges = _all_ranges(text)
+    shot_ranges = [item for item in ranges if SHOT_HEADER_RE.search(text[: item.offset])]
+    if len(shot_ranges) >= 2:
+        return shot_ranges
+
+    timeline: list[TimeRange] = []
+    for item in ranges:
+        if not LINE_START_RE.search(text[: item.offset]):
+            continue
+        if timeline and abs(item.start) <= EPSILON and timeline[-1].end > EPSILON:
+            break
+        timeline.append(item)
+    return timeline
 
 
 def _segments(text: str) -> list[str]:
@@ -131,7 +157,7 @@ def validate_prompt(
             Issue(
                 "WARN",
                 "voice-reference-count",
-                f"一条绑了 {len(audio_refs)} 条声音参考，超过两条时音色容易串到别的角色身上；拆成两条，每条两人说话。",
+                f"一条绑了 {len(audio_refs)} 条声音参考，超过两条时音色容易串到别的角色身上；每个说话的角色一条，说话的镜头一人一镜，逐句点名声音。",
             )
         )
 
@@ -149,7 +175,7 @@ def validate_prompt(
         if word in text:
             issues.append(Issue("WARN", "risky-word", message))
 
-    negative_phrases = sorted(set(NEGATIVE_PHRASE_RE.findall(text)))
+    negative_phrases = sorted(set(NEGATIVE_PHRASE_RE.findall(MUSIC_EXCLUSION_RE.sub("", text))))
     if negative_phrases:
         issues.append(
             Issue(
