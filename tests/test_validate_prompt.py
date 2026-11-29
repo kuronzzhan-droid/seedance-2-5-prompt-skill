@@ -113,6 +113,39 @@ class ValidatePromptTests(unittest.TestCase):
 
         self.assertEqual(["risky-word", "risky-word"], codes)
 
+    def test_shot_headers_define_the_timeline(self) -> None:
+        prompt = (
+            "全片不要背景音乐、配乐、旋律、乐器声和电子铺底音。\n"
+            "画风与光线：0–13秒是夜里，13–30秒是清晨。\n"
+            "镜头1（0–13秒）：他（清亮的年轻男声）：{I'm late!}\n"
+            "镜头2（13–30秒）：硬切，他跑下山坡。\n"
+            "环境声：\n0–13秒：<火声>持续。13–30秒：<风声>持续到最后一秒。"
+        )
+
+        self.assertEqual([], validate_prompt(prompt, duration=30))
+
+    def test_shot_headers_still_catch_gaps(self) -> None:
+        prompt = "镜头1（0–10秒）：他走近。\n镜头2（12–30秒）：他离开。"
+
+        self.assertIn("timestamp-gap", issue_codes(prompt, duration=30))
+
+    def test_ambient_list_after_line_start_timeline_is_ignored(self) -> None:
+        prompt = "0—10秒：他走近，夜色在第一段0—5秒最暗。\n10—30秒：他离开。\n环境声：\n0—30秒：风声。"
+
+        self.assertEqual([], validate_prompt(prompt, duration=30))
+
+    def test_music_exclusion_sentence_is_allowed(self) -> None:
+        prompt = "全片不要背景音乐、配乐、旋律、乐器声和电子铺底音。\n0—30秒：他走近。"
+
+        self.assertEqual([], validate_prompt(prompt, duration=30))
+
+    def test_warns_on_braced_dialogue_without_voice(self) -> None:
+        prompt = "镜头1（0–15秒）：凯尔：{来了。}\n镜头2（15–30秒）：凯尔（低沉男声）：{走吧。}"
+
+        issues = validate_prompt(prompt, duration=30)
+
+        self.assertEqual(["dialogue-voice-binding"], [issue.code for issue in issues])
+
     def test_reference_examples_pass(self) -> None:
         import re
 
