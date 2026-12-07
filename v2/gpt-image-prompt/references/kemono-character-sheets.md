@@ -2,7 +2,7 @@
 
 ## 什么时候读这份文件
 
-给这位用户用 GPT Image 2 / 2.5（ChatGPT 网页或 Codex）出兽人角色图时读：角色设定图、表情表、口型表、喂给 Seedance 的单视图参考和空镜机位图、首帧和关键帧、带日文的漫画页。只读用得上的那一节。通用写法（文字、编辑、多图合成）在 SKILL.md 和 `templates.md`。两个技能一起装时，用户的完整角色表和踩坑在 seedance-video-prompt 的 `references/creator-profile.md`，视频里怎么用这些图（台词、吻部口型、分镜）在同目录的 `kemono-jp-drama.md`。
+给这位用户用 GPT Image 2 / 2.5（ChatGPT 网页或 Codex）出兽人角色图时读：角色设定图、表情表、口型表、喂给 Seedance 的单视图参考和空镜机位图、首帧和关键帧、带日文的漫画页。只读用得上的那一节。通用写法（文字、编辑、多图合成）在 SKILL.md 和 `templates.md`。两个技能一起装时，用户的完整角色表和踩坑在 seedance-video-prompt 的 `references/creator-profile.md`，视频里怎么用这些图在 seedance-video-prompt 的 SKILL.md。
 
 标注：〔官方〕OpenAI、火山方舟、小云雀的官方文档和官方 sd25-pe skill；〔多来源〕两个以上非官方来源一致；〔单一来源〕只有一个非官方来源；〔推论〕由资料推出，没有实测；〔用户记录〕用户自己的设定和踩坑总结；〔本地实测〕2026-10-28 在用户电脑上的一次生成。最后两种也是单一来源。
 
