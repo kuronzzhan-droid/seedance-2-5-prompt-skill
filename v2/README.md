@@ -8,10 +8,7 @@
 |---|---|
 | `seedance-video-prompt/` | 把想法、脚本、分镜或素材写成 Seedance 2.5 视频提示词，附素材清单、平台设置和台词草稿 |
 | `references/creator-profile.md`（未公开） | 个人创作档案（系列默认值、角色速查、写法习惯、踩坑规则）。为保护隐私没有放进公开仓库；本地使用时放进两个技能各自的 `references/` |
-| `seedance-video-prompt/references/kemono-jp-drama.md` | 兽人日语文戏：吻部口型、耳尾表演、台词格式和拍数换算、正反打、反应镜头、間、对白账本、防字幕 |
-| `seedance-video-prompt/references/combat-closeups.md` | 打戏、特写和有冲击力的运镜：蓄力、爆发、定格的节奏，冲击帧只闪一次，轴线，合规的舞台化打戏 |
-| `seedance-video-prompt/references/shot-grammar.md` | 日式动画、电视剧、电影的镜头安排对比，附数据和可以直接用的提示词片段 |
-| `seedance-video-prompt/references/templates-kemono.md` | 用你的角色写好的 6 条 30 秒模板 |
+| `seedance-video-prompt/references/edit-extend-troubleshoot.md` | 编辑、延长、首尾帧和关键帧、平台参数、翻车排查（12-07 精简时从 SKILL.md 挪出，未经对照测试） |
 | `gpt-image-prompt/` | 把想法或参考图需求写成 GPT Image 提示词，附参数建议和下一轮修改指令 |
 | `gpt-image-prompt/references/kemono-character-sheets.md` | 兽人设定图（正面全身 + 背面全身 + 头部特写）、表情表、给 Seedance 用的单视图参考和空镜、日文排版 |
 | `kemono-short-film-craft/` | 做兽人短片的整套做法：构思和剧本的三道检查、角色从草图迭代到 4K 定稿（附瓦胡德的迭代过程）、场景、把故事导成 30 秒分段、试片审片、剪辑和发布。标准来自《一枚铜币》 |
@@ -31,7 +28,7 @@
 
 ## 检查脚本
 
-机械规则（时间轴、界面参数、段落标签、否定词、镜头数和时长、节拍密度、台词格式和拍数、素材编号和上限、参考图宽高比、GPT Image 默认参数）写在脚本里，不在技能文字里重复：
+机械规则（时间轴、界面参数、段落标签、否定词、镜头数和时长、节拍密度、镜头内切镜、结尾停留、无台词处的说话动作、多人站位和轴线、台词格式和拍数、素材编号和上限、参考图宽高比、GPT Image 默认参数）写在脚本里，不在技能文字里重复：
 
 - `seedance-video-prompt/scripts/validate_prompt.py`：视频提示词
 - `seedance-video-prompt/scripts/check_refs.py`：参考图
@@ -48,4 +45,4 @@
 - 小云雀 Seedance 2.5 官方手册：https://www.xiaoyunque.com/tutorials/seedance-2-5
 - OpenAI 图像提示词指南（含 GPT Image 2.5）：https://developers.openai.com/api/docs/guides/image-prompting
 
-社区和其他资料：见 `资源与社区推荐.md`，以及各技能里的 `references/sources.md`。
+社区和其他资料：见 `资源与社区推荐.md`，以及 `gpt-image-prompt/references/sources.md`。
