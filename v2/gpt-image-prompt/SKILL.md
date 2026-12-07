@@ -75,6 +75,7 @@ description: 把想法、草稿或参考图需求改写成高质量的 GPT Image
 
 写到具体类型时，打开对应的参考文件，只读需要的那一节：
 - 兽人角色的身份卡、设定图、表情表、给 Seedance 用的单视图和空镜、日文排版：`references/kemono-character-sheets.md`
+- 场景和道具参考图（锚点、光照状态、空景、新旧程度、变体、尺寸档）：`references/scene-assets.md`
 - 写实人像、产品/电商、透明抠图、海报广告、信息图、UI、幻灯片图表、Logo、漫画分镜、角色设定、编辑类、多图合成、给视频模型做参考图、结构化 JSON 写法、英文骨架：`references/templates.md`
 
 ### 5. 交付前自检
@@ -154,4 +155,5 @@ description: 把想法、草稿或参考图需求改写成高质量的 GPT Image
 - `references/creator-profile.md`：这位用户的三条系列线和画风行、角色速查（识别特征、声线、口癖）、写法习惯和踩坑记录。和 Seedance 技能里的同名文件内容相同，更新时两份一起改。
 - `references/kemono-character-sheets.md`：兽人角色的身份卡、设定图（正面全身 + 背面全身 + 头部特写）、表情表、口型参考、给 Seedance 用的单视图参考图和空镜、日文排版。给这位用户画角色之前先读。
 - `references/templates.md`：按场景分类的可复制模板和示例。
+- `references/scene-assets.md`：场景和道具当成要反复生成的资产来设计：设计意图、可核对的锚点、光照状态、空景、两档保养、变体、空间感、道具入选三条件和场景卡。
 - `references/sources.md`：调研来源、版本时间线，以及哪些说法还没有被官方证实。用户问到模型版本、参数是否最新，或者某个说法是不是官方的时候读。

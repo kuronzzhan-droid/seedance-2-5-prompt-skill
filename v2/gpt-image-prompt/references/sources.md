@@ -37,6 +37,9 @@
 - Morphic ChatGPT Images 2.0 指南：思考/Pro 模式下才有推理规划布局；可渲染拉丁文、中文、日文、韩文、印地文、孟加拉文；单次最多 10 张。https://morphic.com/resources/how-to/chatgpt-images-2.0-guide
 - Wikipedia “GPT Image” 条目（版本时间线）：https://en.wikipedia.org/wiki/GPT_Image
 
+- eternityspring/shuohao-skills（Apache-2.0，2026-12-07 看过，最后更新 11-09）：`skills/novel-art/references/scene-pass.md`、`prop-pass.md`。场景和道具当资产设计（锚点、光照状态、空景、两档保养、变体、道具入选三条件和尺寸档），用自己的话改写进 `scene-assets.md`：https://github.com/eternityspring/shuohao-skills
+- AustinZ21/cinematic-skills（MIT，11-13）：尺度参照、先交代地形、三层纵深：https://github.com/AustinZ21/cinematic-skills
+
 ## 未经官方证实或说法不一的地方
 
 - “提示词开头的词权重最大”：多篇第三方文章这样说，官方没有提到。保留这个习惯无害（把用途和画布放最前）。
