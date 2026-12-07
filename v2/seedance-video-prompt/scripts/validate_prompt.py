@@ -249,6 +249,40 @@ def _structure_issues(shots: list[Shot], text: str) -> list[Issue]:
     return issues
 
 
+HOLD_RE = re.compile(r"停住|停留|定格|停稳|静止|画面停在|停在")
+CUT_INSIDE_RE = re.compile(r"(?<!硬)切到|反打|切回|切成")
+SPOKEN_ACTION_RE = re.compile(r"说个不停|嘀咕|念叨|喊着|喊道|说着|聊着|搭话|自言自语|小声说|大声说|开口说|回答")
+MULTI_CHARACTER_RE = re.compile(r"两人|二人|两个角色|三人|三个角色|几个人|对视|并肩")
+STAGING_RE = re.compile(r"轴线|连线|站位|场景布局")
+
+
+def _craft_issues(shots: list[Shot], text: str) -> list[Issue]:
+    """12-07 盲评里最少规则组丢分的地方：结尾停留、镜头内切镜、凭空加台词、左右站位。"""
+    if len(shots) < 3:
+        return []
+    issues: list[Issue] = []
+    last = shots[-1]
+    if last.length < 3 - EPSILON or not HOLD_RE.search(last.body):
+        issues.append(
+            Issue("WARN", "ending-hold", f"最后一个镜头（{last.length:g} 秒）要至少 3 秒，并写清停在什么画面（“停住”“画面停留在……”）。")
+        )
+    for shot in shots:
+        sentences = _sentences(shot.body)
+        first = _first_sentence(shot.body)
+        rest = [sentence for sentence in sentences if sentence != first and not SETUP_SENTENCE_RE.search(sentence)]
+        if any(CUT_INSIDE_RE.search(sentence) for sentence in rest):
+            issues.append(Issue("WARN", "cut-inside-shot", f"镜头{shot.number}里又写了切镜或反打；一个镜头一个机位，换机位就另起一个镜头。"))
+        if not DIALOGUE_RE.search(shot.body):
+            spoken = SPOKEN_ACTION_RE.search(_strip_speech(shot.body))
+            if spoken:
+                issues.append(
+                    Issue("WARN", "unscripted-speech", f"镜头{shot.number}没有台词，却写了“{spoken.group(0)}”，模型会凭空编一句话；改成动作或视线。")
+                )
+    if MULTI_CHARACTER_RE.search(text) and not STAGING_RE.search(text):
+        issues.append(Issue("WARN", "staging-sides", "多人的片子没写站位和轴线；加一行“场景布局：”写死谁在左、谁在右，镜头在两人连线的哪一侧。"))
+    return issues
+
+
 def _one_take_issues(text: str, ranges: list[TimeRange], shots: list[Shot]) -> list[Issue]:
     if shots or not ONE_TAKE_RE.search(text) or len(ranges) < 2:
         return []
@@ -398,6 +432,7 @@ def validate_prompt(
         issues.append(Issue("WARN", "section-label", "段落标签写成纯文字“画风：”，【】在官方符号里表示字幕，可能被画成字。"))
     issues.extend(_reference_issues(text, cli))
     issues.extend(_structure_issues(shots, text))
+    issues.extend(_craft_issues(shots, text))
     issues.extend(_one_take_issues(text, ranges, shots))
     issues.extend(_dialogue_issues(text, shots))
     issues.extend(_ambient_issues(text, duration))
