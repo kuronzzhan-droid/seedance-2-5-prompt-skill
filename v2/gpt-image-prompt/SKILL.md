@@ -125,7 +125,7 @@ description: 把想法、草稿或参考图需求改写成高质量的 GPT Image
 
 | 模型 | API ID | 适用 |
 |---|---|---|
-| GPT Image 2.6 Sunburst | `gpt-image-2.6-sunburst` | 这位用户 API 出图的默认模型：`quality: max`，`complexity: high`，只走 Images API（generations / edits）〔用户记录 2026-11-05，参数名未对照官方文档〕 |
+| GPT Image 2.6 Sunburst | `gpt-image-2.6-sunburst` | 这位用户 API 出图的默认模型：`quality: max`，`complexity: high`，只走 Images API（generations / edits）；发请求前用 `python scripts/image_defaults.py 请求.json` 检查参数和尺寸〔用户记录 2026-11-05〕 |
 | GPT Image 2.5 Flare | `gpt-image-2.5-flare` | 速度优先：日常出图、快速试方向；质量与 GPT Image 2 相当 |
 | GPT Image 2.5 Sunburst | `gpt-image-2.5-sunburst` | 质量优先：精细编辑、复杂版式、主体保持 |
 | GPT Image 2 | `gpt-image-2` | 兼容已有工作流（2026-04 发布，生成过程开始引入推理） |
@@ -134,7 +134,7 @@ description: 把想法、草稿或参考图需求改写成高质量的 GPT Image
 官方的选择策略：复杂任务先用 Sunburst 跑通，再用同一提示词试 Flare，质量守得住再切换；原有 GPT Image 2 流程已经够用，就直接试 Flare 换速度。API 里没有叫 `gpt-image-2.5` 的通用 ID：用户只说“GPT 2.5”时，问一句要 Flare 还是 Sunburst，或者按需求替他选并说明理由。
 
 - **quality**：`low / medium / high`，2.5 起另有 `xhigh / max`，默认 `auto`。按需逐级提高，不是越高越好（max 会慢很多）。比较模型时手动固定质量档，不要用 auto。
-- **size**：宽高都是 16 的倍数，长边 ≤ 3840，长短边比 ≤ 3:1，总像素在 655,360 到 8,294,400 之间；超过 2560×1440 属于实验性。常用：1024×1024（1:1）、1024×1536（2:3）、1536×1024（3:2）、1536×2048（3:4）、2048×1152（16:9）、1152×2048（9:16）、2048×2048、3840×2160（4K，实验性）。21:9 可用 2688×1152。提示词里写“4K”不会改变实际分辨率。
+- **size**：合法尺寸由 `scripts/image_defaults.py` 检查；超过 2560×1440 属于实验性。常用：1024×1024（1:1）、1024×1536（2:3）、1536×1024（3:2）、1536×2048（3:4）、2048×1152（16:9）、1152×2048（9:16）、2048×2048、3840×2160（4K，实验性）。21:9 可用 2688×1152。提示词里写“4K”不会改变实际分辨率。
 - **background**：透明底用 `transparent` + png/webp（jpeg 不支持）。不要在提示词里要“棋盘格背景”，那样会画出一个假的棋盘格。
 - **input_fidelity**：`gpt-image-2` 不要传，它始终以高保真处理输入图。
 - **n**：一次出多个变体，适合 Logo 和构图探索。

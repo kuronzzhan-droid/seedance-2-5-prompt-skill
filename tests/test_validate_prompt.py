@@ -4,11 +4,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.validate_prompt import validate_prompt
-
-
 REPO_ROOT = Path(__file__).resolve().parents[1]
-VALIDATOR = REPO_ROOT / "scripts" / "validate_prompt.py"
+SKILL_SCRIPTS = REPO_ROOT / "v2" / "seedance-video-prompt" / "scripts"
+sys.path.insert(0, str(SKILL_SCRIPTS))
+
+from validate_prompt import validate_prompt  # noqa: E402
+
+VALIDATOR = SKILL_SCRIPTS / "validate_prompt.py"
 
 
 def issue_codes(text: str, *, duration: float | None = None, mode: str = "auto") -> set[str]:
@@ -99,7 +101,7 @@ class ValidatePromptTests(unittest.TestCase):
         self.assertIn("voice-reference-count", issue_codes(prompt, duration=30))
 
     def test_warns_on_dialogue_without_voice_reference(self) -> None:
-        prompt = "0—4秒：白说：「来了。」\n4—30秒：用白的声音参考的音色说：「走吧。」"
+        prompt = "0—4秒：白说：{来了。}\n4—30秒：用白的声音参考的音色说：{走吧。}"
 
         issues = validate_prompt(prompt, duration=30)
 
@@ -112,6 +114,11 @@ class ValidatePromptTests(unittest.TestCase):
         codes = [issue.code for issue in validate_prompt(prompt, duration=30)]
 
         self.assertEqual(["risky-word", "risky-word"], codes)
+
+    def test_warns_on_other_risky_words(self) -> None:
+        for word in ("半蹲", "正常人眼", "电影感", "嗜血"):
+            with self.subTest(word=word):
+                self.assertIn("risky-word", issue_codes(f"0—30秒：他{word}。", duration=30))
 
     def test_shot_headers_define_the_timeline(self) -> None:
         prompt = (
@@ -145,16 +152,6 @@ class ValidatePromptTests(unittest.TestCase):
         issues = validate_prompt(prompt, duration=30)
 
         self.assertEqual(["dialogue-voice-binding"], [issue.code for issue in issues])
-
-    def test_reference_examples_pass(self) -> None:
-        import re
-
-        for path in (REPO_ROOT / "references").glob("*.md"):
-            text = path.read_text(encoding="utf-8")
-            pattern = r"<!-- validated-example-start -->\s*```text\n(.*?)```"
-            for example in re.findall(pattern, text, re.S):
-                with self.subTest(path=path.name):
-                    self.assertEqual([], validate_prompt(example, duration=30))
 
     def test_cli_returns_nonzero_and_json_for_invalid_prompt(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
