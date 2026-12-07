@@ -31,6 +31,8 @@ Seedance 2.5（2026 年 7 月底发布）单次可以直出 4–30 秒的有声�
 - 有台词的兽人文戏：`references/kemono-jp-drama.md`
 - 打戏、特写、有冲击力的运镜：`references/combat-closeups.md`
 - 30 秒切几个镜头，想要日式动画 / 电视剧 / 电影的镜头感：`references/shot-grammar.md`
+- 表情要有过程、听的人也在演、成片表情假或演得太满：`references/acting-and-expression.md`
+- 定光、光比和全片配色：`references/lighting-and-color.md`
 - 想从成品改起：`references/templates-kemono.md`（六条按他的固定分段写好的 30 秒模板）
 
 ### 1. 识别入口
@@ -294,6 +296,8 @@ ___：……（每个出场角色单独一行）
 - `references/kemono-jp-drama.md`：兽人日语文戏：角色卡、防漂移、吻部口型、耳尾表演、台词格式、拍数换算、音色绑定、正反打、反应镜头、間、对白账本、防字幕，附凯尔 × 杰拉德 7 镜完整示例。
 - `references/combat-closeups.md`：打戏、特写和有冲击力的运镜：一次交手怎么写、蓄力—爆发—定格、轴线、武器稳定、合规的舞台化打戏、特写工具箱、30 秒打戏节奏表。
 - `references/shot-grammar.md`：日式动画、电视剧、电影的镜头安排对比，三条系列线的默认镜头语法，30 秒切几个镜头。
+- `references/acting-and-expression.md`：表演和微表情（兽人版）：三个维度、表情的时间过程、14 种情绪的动作顺序、脸部动作的兽人写法、互相打架的组合、台词标点和重音、听者反应、动势和毛发跟随、景别和可读性、假表演的正向改法。
+- `references/lighting-and-color.md`：布光、光比和色彩：光源动机、按情绪选的 20 种布光、色温和全片配色、一套片子一种质感。
 - `references/templates-kemono.md`：六条按用户固定分段写好的 30 秒模板（夜甲板文戏、《量身》打戏、第一人称日常、杰拉德亮相蒙太奇、文戏转武戏、《兜风日》兜风）。
 - `references/templates-30s.md`：通用题材的 30 秒示例，以及首尾帧、关键帧、编辑、延长、拼接模板，末尾有英文骨架。
 - `references/camera-and-sound.md`：景别、机位、运镜、转场、光线、声音符号和台词行、日语声线与语体的速查表。
