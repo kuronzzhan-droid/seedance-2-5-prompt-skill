@@ -15,6 +15,7 @@ Seedance 2.5 单次直出 4–30 秒的有声视频，最多带 50 份参考素�
 
 - 表情要有过程、听的人也在演、成片表情假或演得太满：`references/acting-and-expression.md`
 - 定光、光比和全片配色：`references/lighting-and-color.md`
+- 成片切得多却不动、写场景动态和站位设定、亲密戏被即梦审核拦：`references/motion-and-staging.md`
 
 ## 交付格式
 
