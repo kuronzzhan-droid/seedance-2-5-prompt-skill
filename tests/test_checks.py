@@ -23,7 +23,7 @@ def shot(number: int, start: int, end: int, body: str) -> str:
     return f"镜头{number}（{start}–{end}秒）：{body}\n"
 
 
-GOOD_BODY = "中景，镜头固定。他推开门走进来。结束时：他站在门口。"
+GOOD_BODY = "中景，镜头固定。他推开门走进来。结束时：他停在门口。"
 
 
 def multi_shot(bodies: list[tuple[int, int, str]]) -> str:
@@ -171,3 +171,38 @@ class ImageDefaultsTests(unittest.TestCase):
         text = (REPO_ROOT / "v2" / "gpt-image-prompt" / "SKILL.md").read_text(encoding="utf-8")
         for value in (image_defaults.DEFAULT_MODEL, f"quality: {image_defaults.DEFAULT_QUALITY}", f"complexity: {image_defaults.DEFAULT_COMPLEXITY}"):
             self.assertIn(value, text)
+
+
+def with_last(body: str, length: int = 5) -> str:
+    start = 30 - length
+    first = [(a, a + 5, GOOD_BODY) for a in range(0, start - start % 5, 5)]
+    if first and first[-1][1] != start:
+        first[-1] = (first[-1][0], start, GOOD_BODY)
+    return multi_shot(first + [(start, 30, body)])
+
+
+class CraftTests(unittest.TestCase):
+    """12-07 盲评里最少规则组丢分的地方。"""
+
+    def test_ending_hold(self) -> None:
+        self.assertIn("ending-hold", codes(with_last("近景，镜头固定。他转身走开。结束时：他走出画面。")))
+        self.assertIn("ending-hold", codes(with_last("近景，镜头固定。他转身，画面停住。", length=2)))
+        self.assertNotIn("ending-hold", codes(with_last("近景，镜头缓慢拉远。他转身，画面停留在他的背影上。")))
+
+    def test_cut_inside_shot(self) -> None:
+        self.assertIn("cut-inside-shot", codes(with_last("中景，镜头固定。他抬头，切到他的手。结束时：画面停住。")))
+        self.assertIn("cut-inside-shot", codes(with_last("中景，镜头固定。他开口，反打对方。结束时：画面停住。")))
+        self.assertNotIn("cut-inside-shot", codes(with_last("硬切，中景，镜头固定。他抬头。结束时：画面停住。")))
+
+    def test_unscripted_speech(self) -> None:
+        self.assertIn("unscripted-speech", codes(with_last("中景，镜头固定。他比划着说个不停。结束时：画面停住。")))
+        self.assertIn("unscripted-speech", codes(with_last("中景，镜头固定。他低头嘀咕。结束时：画面停住。")))
+        spoken = "中景，镜头固定。他开口说，嘴一张一合。凯尔（日语，低沉，对杰拉德）：{行くぞ。}结束时：画面停住。"
+        self.assertNotIn("unscripted-speech", codes(with_last(spoken)))
+
+    def test_staging_sides(self) -> None:
+        two = "角色：全片只有凯尔和杰拉德两人。\n" + GOOD_SIX
+        self.assertIn("staging-sides", codes(two))
+        staged = "角色：全片只有凯尔和杰拉德两人。\n场景布局：凯尔在桌子左侧，杰拉德在右侧；镜头始终在两人连线靠窗的一侧。\n" + GOOD_SIX
+        self.assertNotIn("staging-sides", codes(staged))
+        self.assertNotIn("staging-sides", codes(GOOD_SIX))
